@@ -1,16 +1,3 @@
-"""
-Prediction Service
-==================
-Orchestrates the full prediction lifecycle:
-  1. Validate input
-  2. Derive time features
-  3. Run ML predictor
-  4. Determine AQI category + health advisory
-  5. Generate SHAP explanation
-  6. Persist result to DB
-  7. Return rich response dict
-"""
-
 from datetime import datetime
 from flask import request
 

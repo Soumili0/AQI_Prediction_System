@@ -63,3 +63,7 @@ backend/logs/
 # OS
 .DS_Store
 ehthumbs.db
+
+.venv312/
+~$*.xlsx
+~$*.xls
