@@ -1,15 +1,12 @@
 {
   "model": "Random Forest",
-  "mae": 0.1072,
-  "mse": 0.6502,
-  "rmse": 0.8063,
-  "r2": 0.9999,
-  "train_time_s": 64.69,
+  "mae": 0.1243,
+  "mse": 1.4599,
+  "rmse": 1.2083,
+  "r2": 0.9998,
+  "train_time_s": 34.95,
   "train_size": 70137,
   "test_size": 17535,
-  "split_type": "chronological",
-  "hybrid_features": true,
-  "tuned": false,
   "features": [
     "pm25",
     "pm10",
@@ -26,25 +23,7 @@
     "month",
     "year",
     "is_weekend",
-    "season",
-    "aqi_lag1",
-    "aqi_lag3",
-    "log_ratio_co_o3",
-    "log_ratio_no2_so2",
-    "log_ratio_pm25_no2",
-    "log_ratio_pm25_pm10",
-    "no2_lag1",
-    "no2_lag3",
-    "pm10_lag1",
-    "pm10_lag3",
-    "pm25_lag1",
-    "pm25_lag3",
-    "pollutant_entropy",
-    "synergy_co_no2",
-    "synergy_no2_temperature",
-    "synergy_o3_temperature",
-    "synergy_pm25_humidity"
+    "season"
   ],
-  "algorithm": "random_forest",
-  "lstm_lookback": null
+  "algorithm": "random_forest"
 }

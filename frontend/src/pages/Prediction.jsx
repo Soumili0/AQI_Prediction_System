@@ -13,15 +13,14 @@ const FIELDS = [
   { name: 'so2',          label: 'SO₂',          unit: 'µg/m³', placeholder: '18.3',   required: true },
   { name: 'co',           label: 'CO',           unit: 'mg/m³', placeholder: '1.2',    required: true },
   { name: 'o3',           label: 'Ozone (O₃)',   unit: 'µg/m³', placeholder: '60.0',   required: true },
+  { name: 'nh3',          label: 'NH₃',          unit: 'µg/m³', placeholder: '12.0',   required: false },
   { name: 'temperature',  label: 'Temperature',  unit: '°C',    placeholder: '28.5',   required: false },
   { name: 'humidity',     label: 'Humidity',     unit: '%',     placeholder: '65.0',   required: false },
   { name: 'wind_speed',   label: 'Wind Speed',   unit: 'm/s',   placeholder: '3.2',    required: false },
-  { name: 'rain',         label: 'Rain',         unit: 'mm',    placeholder: '0.0',    required: false },
-
+  { name: 'pressure',     label: 'Pressure',     unit: 'hPa',   placeholder: '1013.0', required: false },
 ];
 
 export default function Prediction() {
-
   const [result, setResult]   = useState(null);
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit, formState: { errors }, reset } = useForm();

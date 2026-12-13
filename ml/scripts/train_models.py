@@ -159,7 +159,17 @@ def add_hybrid_features(df: pd.DataFrame) -> pd.DataFrame:
             # Log-scale to avoid very large values
             df[col] = np.log(df[col])
 
-    
+    # 4. Lag features (only when data is time-ordered)
+    lag_cols = ["pm25", "pm10", "no2", "aqi"] if "aqi" in df.columns else ["pm25", "pm10", "no2"]
+    for col in lag_cols:
+        if col in df.columns:
+            df[f"{col}_lag1"] = df[col].shift(1)
+            df[f"{col}_lag3"] = df[col].shift(3)
+
+    # Fill NaNs introduced by lags with the column mean
+    lag_feature_names = [c for c in df.columns if "_lag" in c]
+    for c in lag_feature_names:
+        df[c] = df[c].fillna(df[c].mean())
 
     return df
 
@@ -172,7 +182,8 @@ def get_all_feature_cols(df: pd.DataFrame) -> list:
         if c.startswith("log_ratio_")
         or c == "pollutant_entropy"
         or c.startswith("synergy_")
-        
+        or c.endswith("_lag1")
+        or c.endswith("_lag3")
     ])
     all_cols = base + hybrid
     return [c for c in all_cols if c in df.columns]
